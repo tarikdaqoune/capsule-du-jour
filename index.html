@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsule du jour</title>
+<meta name="claude:search" content="Application de capsules quotidiennes pour enseigner la science et la technologie au secondaire. Chaque jour, une carte illustrée présente une découverte récente, une idée de pédagogie ou un contenu du programme, avec une idée pour la classe et des sources. On peut feuilleter les capsules des jours précédents. Ressemble à un calendrier éphéméride ou à une carte du jour.">
+<meta name="theme-color" content="#12355b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0b1a2c);--band:#12355b;--card:light-dark(#fff,#13263d);--ink:light-dark(#14202e,#e8eef6);--mute:light-dark(#566578,#9fb0c4);--acc:#ff6b4a;--soft:light-dark(#e7eef7,#1b3250)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:18px 0 90px}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header b{font:700 20px Outfit,sans-serif}
+header span{color:#b9d3f0;font-size:15px}
+.art{margin-top:-74px}
+.art .wrap>div{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(10,30,60,.18)}
+.pic{background:var(--soft);aspect-ratio:16/10;display:grid;place-items:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:20px 20px 24px}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-weight:600;font-size:14px;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.body h1{font-size:clamp(28px,6vw,40px);margin-bottom:12px}
+.txt p{margin:0 0 12px}
+.box{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:16px}
+.box h3{font-size:17px;margin-bottom:6px;color:var(--acc)}
+.box p{margin:0}
+.src{margin-top:16px;font-size:15px;color:var(--mute)}
+.src a{display:block;margin-top:4px;overflow-wrap:anywhere}
+.msg{padding:40px 20px;text-align:center;color:var(--mute)}
+</style>
+<header><div class="wrap"><b>Capsule du jour</b><span>Science et technologie au secondaire</span></div></header>
+<main class="art"><div class="wrap"><div id="card"><div class="pic"></div><div class="msg" id="msg">Chargement de la capsule…</div></div></div></main>
+
+<style>
+.arch{padding:28px 0 40px}
+.arch h2{font-size:22px;margin-bottom:12px}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.row button{flex:none;width:150px;scroll-snap-align:start;background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:0;text-align:start;font:inherit;cursor:pointer;overflow:hidden}
+.row button[aria-current=true]{border-color:var(--acc)}
+.row button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--soft)}
+.row div{padding:8px 10px 10px;font-size:14px;line-height:1.3}
+.row small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+</style>
+<section class="arch"><div class="wrap"><h2>Capsules précédentes</h2><div class="row" id="row"></div></div></section>
+
+<script>
+{
+const TYPES={decouverte:"Découverte récente",pedagogie:"Pédagogie",contenu:"Contenu du programme",histoire:"Histoire des sciences",techno:"Technologie"};
+const card=document.getElementById("card"),row=document.getElementById("row");
+let caps=[],cur=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img=svg=>svg&&/^\s*<svg[\s>]/i.test(svg)?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg):"";
+const fdate=d=>{const [y,m,j]=String(d).split("-").map(Number);if(!y)return esc(d);return new Date(y,m-1,j).toLocaleDateString("fr-CA",{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
+const sdate=d=>{const [y,m,j]=String(d).split("-").map(Number);if(!y)return esc(d);return new Date(y,m-1,j).toLocaleDateString("fr-CA",{day:"numeric",month:"short"})};
+function show(c){
+ cur=c.id;
+ const paras=String(c.texte||"").split(/\n\s*\n/).filter(Boolean).map(p=>"<p>"+esc(p)+"</p>").join("");
+ const src=(c.sources||[]).filter(s=>/^https:\/\//.test(s.url||"")).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.titre||s.url)+"</a>").join("");
+ const u=img(c.svg);
+ card.innerHTML='<div class="pic">'+(u?'<img alt="'+esc(c.alt||c.titre)+'" src="'+u+'">':"")+'</div><div class="body"><span class="tag">'+esc(TYPES[c.type]||c.type||"Capsule")+'</span><h1>'+esc(c.titre)+'</h1><div class="src" style="margin:0 0 14px">'+fdate(c.date)+'</div><div class="txt">'+paras+'</div>'
+  +(c.en_classe?'<div class="box"><h3>En classe</h3><p>'+esc(c.en_classe)+'</p></div>':"")
+  +(c.programme?'<div class="box"><h3>Lien avec le programme</h3><p>'+esc(c.programme)+'</p></div>':"")
+  +(src?'<div class="src"><b>Sources</b>'+src+'</div>':"")+"</div>";
+ try{history.replaceState(null,"","#d"+c.id.replace(/[^0-9]/g,""))}catch(e){}
+ renderRow();
+}
+function renderRow(){
+ row.innerHTML=caps.map(c=>'<button data-id="'+esc(c.id)+'" aria-current="'+(c.id===cur)+'"><img alt="" src="'+img(c.svg)+'"><div><small>'+sdate(c.date)+'</small>'+esc(c.titre)+"</div></button>").join("");
+}
+row.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=caps.find(x=>x.id===b.dataset.id);if(c){show(c);window.scrollTo({top:0,behavior:"smooth"})}});
+function msg(t){card.innerHTML='<div class="pic"></div><div class="msg">'+esc(t)+"</div>"}
+const timer=setTimeout(()=>msg("La capsule tarde à charger. Vérifie ta connexion, puis rouvre la page."),10000);
+(async()=>{
+ try{
+  const r=await fetch("capsules.json?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error(r.status);
+  const all=await r.json();
+  clearTimeout(timer);
+  caps=(Array.isArray(all)?all:[]).filter(c=>c&&c.date&&c.titre).map(c=>({...c,id:String(c.date)})).sort((x,y)=>x.id<y.id?1:-1);
+  if(!caps.length){msg("La première capsule arrive bientôt.");return}
+  const h=location.hash.replace("#d","");
+  show(caps.find(c=>c.id.replace(/[^0-9]/g,"")===h)||caps[0]);
+ }catch(e){clearTimeout(timer);msg("Impossible de lire les capsules pour le moment.")}
+})();
+}
+</script>
+</body>
+</html>

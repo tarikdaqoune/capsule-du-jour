@@ -1,5 +1,25 @@
 [
  {
+  "date": "2026-12-16",
+  "type": "contenu",
+  "titre": "Plus près du Soleil… en plein hiver!",
+  "texte": "Lundi 21 décembre, à 15 h 50 (heure du Québec), ce sera le solstice d'hiver : la journée la plus courte de l'année dans l'hémisphère Nord. C'est le bon moment pour déloger une conception erronée tenace : « Il fait froid parce que la Terre est loin du Soleil. »\n\nOr, c'est l'inverse. Selon la NASA, la Terre passe au plus près du Soleil en janvier (périhélie) et au plus loin en juillet (aphélie). Cet écart de distance est trop petit pour expliquer les saisons. La vraie cause : l'axe de la Terre est incliné d'environ 23,5°. En décembre, l'hémisphère Nord penche à l'opposé du Soleil. Les rayons arrivent en biais, s'étalent sur une plus grande surface et chauffent moins. Les journées sont aussi plus courtes.\n\nUn indice qui convainc les élèves : en Australie, c'est l'été en ce moment. Si la distance comptait, les deux hémisphères vivraient la même saison en même temps.",
+  "en_classe": "Dans la classe obscurcie, éclairez une feuille quadrillée avec une lampe de poche tenue bien droite, puis inclinée : les élèves comptent les carreaux éclairés dans chaque cas (10 min). Question à poser : « Pourquoi la même lampe réchauffe-t-elle moins quand sa lumière arrive en biais? » Billet de sortie : « Explique en deux phrases pourquoi c'est l'été en Australie quand c'est l'hiver au Québec. »",
+  "programme": "Univers Terre et espace, 1er cycle : phénomènes astronomiques (saisons, lumière, cycle du jour et de la nuit) et système Terre-Soleil.",
+  "sources": [
+   {
+    "titre": "NASA Space Place – What Causes the Seasons?",
+    "url": "https://spaceplace.nasa.gov/seasons/en/"
+   },
+   {
+    "titre": "Star Walk – Solstice d'hiver 2026 : le jour le plus court de l'année",
+    "url": "https://starwalk.space/fr/news/winter-solstice-shortest-day-of-the-year"
+   }
+  ],
+  "alt": "Le Soleil à gauche envoie des rayons vers la Terre, dont l'axe est incliné de 23,5° avec le pôle Nord penché loin du Soleil.",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\">\n<rect width=\"800\" height=\"500\" fill=\"#12355b\"/>\n<g fill=\"#ffffff\" opacity=\"0.7\"><circle cx=\"60\" cy=\"70\" r=\"2\"/><circle cx=\"300\" cy=\"40\" r=\"2\"/><circle cx=\"720\" cy=\"60\" r=\"2\"/><circle cx=\"520\" cy=\"450\" r=\"2\"/><circle cx=\"90\" cy=\"430\" r=\"2\"/><circle cx=\"760\" cy=\"300\" r=\"2\"/></g>\n<text x=\"400\" y=\"62\" font-family=\"Arial,sans-serif\" font-size=\"28\" font-weight=\"bold\" fill=\"#ffd27a\" text-anchor=\"middle\">Solstice d'hiver : c'est l'inclinaison!</text>\n<circle cx=\"170\" cy=\"270\" r=\"85\" fill=\"#ffd27a\"/>\n<circle cx=\"170\" cy=\"270\" r=\"100\" fill=\"none\" stroke=\"#ffd27a\" stroke-width=\"4\" opacity=\"0.5\"/>\n<text x=\"170\" y=\"278\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"#12355b\" text-anchor=\"middle\">Soleil</text>\n<g stroke=\"#ffd27a\" stroke-width=\"5\" stroke-linecap=\"round\">\n<line x1=\"285\" y1=\"235\" x2=\"470\" y2=\"235\"/>\n<line x1=\"285\" y1=\"270\" x2=\"470\" y2=\"270\"/>\n<line x1=\"285\" y1=\"305\" x2=\"470\" y2=\"305\"/>\n</g>\n<g transform=\"rotate(23.5 560 270)\">\n<circle cx=\"560\" cy=\"270\" r=\"95\" fill=\"#9ff0d0\"/>\n<line x1=\"560\" y1=\"150\" x2=\"560\" y2=\"390\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-dasharray=\"10 6\"/>\n<line x1=\"465\" y1=\"270\" x2=\"655\" y2=\"270\" stroke=\"#12355b\" stroke-width=\"3\"/>\n<text x=\"560\" y=\"140\" font-family=\"Arial,sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">N</text>\n</g>\n<path d=\"M560 175 A95 95 0 0 1 560 365 Z\" fill=\"#12355b\" opacity=\"0.4\"/>\n<line x1=\"560\" y1=\"130\" x2=\"560\" y2=\"175\" stroke=\"#ff6b4a\" stroke-width=\"3\"/>\n<path d=\"M560 150 A120 120 0 0 1 607.9 160\" fill=\"none\" stroke=\"#ff6b4a\" stroke-width=\"4\"/>\n<text x=\"548\" y=\"140\" text-anchor=\"end\" font-family=\"Arial,sans-serif\" font-size=\"22\" font-weight=\"bold\" fill=\"#ff6b4a\">23,5°</text>\n<rect x=\"430\" y=\"400\" width=\"300\" height=\"34\" rx=\"8\" fill=\"#ff6b4a\"/>\n<text x=\"580\" y=\"424\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">Nord penché loin du Soleil</text>\n<rect x=\"60\" y=\"400\" width=\"300\" height=\"34\" rx=\"8\" fill=\"#ffffff\"/>\n<text x=\"210\" y=\"424\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"bold\" fill=\"#12355b\" text-anchor=\"middle\">Rayons en biais = moins chaud</text>\n</svg>"
+ },
+ {
   "date": "2026-12-15",
   "type": "decouverte",
   "titre": "Un fil qui conduit mieux en devenant plus mince",

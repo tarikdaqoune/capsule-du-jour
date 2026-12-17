@@ -85,9 +85,17 @@ function msg(t){card.innerHTML='<div class="pic"></div><div class="msg">'+esc(t)
 const timer=setTimeout(()=>msg("La capsule tarde à charger. Vérifie ta connexion, puis rouvre la page."),10000);
 (async()=>{
  try{
-  const r=await fetch("capsules.json?t="+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw new Error(r.status);
-  const all=await r.json();
+  const SHEET="https://docs.google.com/spreadsheets/d/1-wbp2HE1NMPI1D6Xzn619sul9jtSo1oe5e6Y2w1OgKQ/gviz/tq?tqx=out:json&headers=1&tq="+encodeURIComponent("select A,B");
+  const fromRepo=fetch("capsules.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  const fromSheet=fetch(SHEET+"&t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{
+   const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+   return (j.table&&j.table.rows||[]).map(r=>{try{return JSON.parse(r.c[1].v)}catch(e){return null}}).filter(Boolean);
+  }).catch(()=>[]);
+  const [a,b]=await Promise.all([fromRepo,fromSheet]);
+  const byDate=new Map();
+  for(const c of [...(Array.isArray(a)?a:[]),...b]) if(c&&c.date) byDate.set(String(c.date),c);
+  const all=[...byDate.values()];
+  if(!all.length)throw new Error("vide");
   clearTimeout(timer);
   caps=(Array.isArray(all)?all:[]).filter(c=>c&&c.date&&c.titre).map(c=>({...c,id:String(c.date)})).sort((x,y)=>x.id<y.id?1:-1);
   if(!caps.length){msg("La première capsule arrive bientôt.");return}
